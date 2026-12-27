@@ -8,3 +8,7 @@ tests/tmp/
 .cloud-attachments/
 .freebuff/
 *.zip
+word/
+/*.pdf
+docs/presentation-summary.md
+docs/project-guide.md

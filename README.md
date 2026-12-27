@@ -314,7 +314,6 @@ CREATE TABLE tasks (
 
 ۶. گزارش نهایی آزمون — [test-results.md](docs/phase2/test-results.md)
 
-نسخه ورد این گزارش‌ها در پوشه `word/` ساخته می‌شود؛ با `npm run docs:word`.
 
 ### مستندات فاز سوم (مدیریت پیکربندی، تغییر و انتشار)
 
