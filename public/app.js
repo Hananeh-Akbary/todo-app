@@ -10,6 +10,8 @@ const els = {
   toast: document.getElementById('toast'),
   titleError: document.getElementById('title-error'),
   descriptionError: document.getElementById('description-error'),
+  priority: document.getElementById('priority'),
+  priorityError: document.getElementById('priority-error'),
   descCounter: document.getElementById('desc-counter'),
   taskCount: document.getElementById('task-count'),
   clockDate: document.getElementById('clock-date'),
@@ -19,6 +21,9 @@ const els = {
 };
 
 const STATUS_LABELS = { todo: 'انجام‌نشده', done: 'انجام‌شده' };
+const PRIORITY_VALUES = ['low', 'medium', 'high'];
+const PRIORITY_LABELS = { low: 'کم', medium: 'متوسط', high: 'زیاد' };
+const PRIORITY_NAMES = { low: 'Low', medium: 'Medium', high: 'High' };
 const DESCRIPTION_MAX = 1000;
 const RING_RADIUS = 54;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
@@ -117,9 +122,12 @@ function updateDescriptionCounter() {
 }
 
 function clearFieldErrors() {
-  for (const field of ['title', 'description']) {
-    const errorEl = field === 'title' ? els.titleError : els.descriptionError;
-    const inputEl = field === 'title' ? els.title : els.description;
+  const fields = [
+    [els.title, els.titleError],
+    [els.description, els.descriptionError],
+    [els.priority, els.priorityError],
+  ];
+  for (const [inputEl, errorEl] of fields) {
     errorEl.textContent = '';
     inputEl.removeAttribute('aria-invalid');
   }
@@ -134,6 +142,10 @@ function showFieldErrors(fields = {}) {
   if (fields.description) {
     els.descriptionError.textContent = fields.description;
     els.description.setAttribute('aria-invalid', 'true');
+  }
+  if (fields.priority) {
+    els.priorityError.textContent = fields.priority;
+    els.priority.setAttribute('aria-invalid', 'true');
   }
   if (fields.title) els.title.focus();
 }
@@ -228,6 +240,15 @@ function createBadge(task) {
   return badge;
 }
 
+function createPriorityBadge(task) {
+  const priority = Object.hasOwn(PRIORITY_LABELS, task.priority) ? task.priority : 'medium';
+  const badge = document.createElement('span');
+  badge.className = `priority priority--${priority}`;
+  badge.dataset.priority = priority;
+  badge.textContent = `اولویت: ${PRIORITY_LABELS[priority]}`;
+  return badge;
+}
+
 function renderTaskItem(task, index = 0, animate = false) {
   const isDone = task.status === 'done';
 
@@ -255,7 +276,7 @@ function renderTaskItem(task, index = 0, animate = false) {
 
   const top = document.createElement('div');
   top.className = 'task__top';
-  top.append(createCodeChip(task), createBadge(task));
+  top.append(createCodeChip(task), createBadge(task), createPriorityBadge(task));
 
   const row = document.createElement('div');
   row.className = 'task__row';
@@ -376,6 +397,27 @@ function renderEditItem(task) {
   titleField.append(titleLabel, titleInput, titleError);
   descField.append(descLabel, descInput, descError);
 
+  const priorityField = document.createElement('div');
+  priorityField.className = 'field';
+  priorityField.style.marginBottom = '0';
+  const priorityLabel = document.createElement('label');
+  priorityLabel.className = 'field__label';
+  priorityLabel.htmlFor = `edit-priority-${task.id}`;
+  priorityLabel.textContent = 'اولویت';
+  const prioritySelect = document.createElement('select');
+  prioritySelect.className = 'field__input field__input--select';
+  prioritySelect.id = `edit-priority-${task.id}`;
+  for (const value of PRIORITY_VALUES) {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = `${PRIORITY_LABELS[value]} (${PRIORITY_NAMES[value]})`;
+    prioritySelect.append(option);
+  }
+  prioritySelect.value = Object.hasOwn(PRIORITY_LABELS, task.priority) ? task.priority : 'medium';
+  const priorityError = document.createElement('small');
+  priorityError.className = 'field__error';
+  priorityField.append(priorityLabel, prioritySelect, priorityError);
+
   const actionRow = document.createElement('div');
   actionRow.className = 'task__edit-actions';
 
@@ -394,7 +436,7 @@ function renderEditItem(task) {
   });
 
   actionRow.append(saveBtn, cancelBtn);
-  form.append(titleField, descField, actionRow);
+  form.append(titleField, descField, priorityField, actionRow);
   body.append(top, form);
 
   form.addEventListener('submit', async (event) => {
@@ -402,6 +444,8 @@ function renderEditItem(task) {
     titleError.textContent = '';
     descError.textContent = '';
     titleInput.removeAttribute('aria-invalid');
+    priorityError.textContent = '';
+    prioritySelect.removeAttribute('aria-invalid');
 
     const newTitle = titleInput.value.trim();
     if (!newTitle) {
@@ -416,7 +460,11 @@ function renderEditItem(task) {
     try {
       const data = await request(`/api/tasks/${task.id}`, {
         method: 'PUT',
-        body: JSON.stringify({ title: newTitle, description: descInput.value }),
+        body: JSON.stringify({
+          title: newTitle,
+          description: descInput.value,
+          priority: prioritySelect.value,
+        }),
       });
       tasks = tasks.map((item) => (item.id === task.id ? data.task : item));
       editingId = null;
@@ -425,6 +473,7 @@ function renderEditItem(task) {
     } catch (error) {
       if (error.fields?.title) titleError.textContent = error.fields.title;
       if (error.fields?.description) descError.textContent = error.fields.description;
+      if (error.fields?.priority) priorityError.textContent = error.fields.priority;
       if (error.code === 'TASK_NOT_FOUND') {
         editingId = null;
         await loadTasks({ silent: true });
@@ -492,7 +541,11 @@ els.addForm.addEventListener('submit', async (event) => {
   try {
     const data = await request('/api/tasks', {
       method: 'POST',
-      body: JSON.stringify({ title, description: els.description.value }),
+      body: JSON.stringify({
+        title,
+        description: els.description.value,
+        priority: els.priority.value,
+      }),
     });
     tasks = [data.task, ...tasks];
     els.addForm.reset();
