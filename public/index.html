@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#070a13" />
+    <title>وظیفه‌یار | مدیریت وظایف</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <span class="backdrop__glow backdrop__glow--violet"></span>
+      <span class="backdrop__glow backdrop__glow--mint"></span>
+      <span class="backdrop__grid"></span>
+    </div>
+
+    <div class="page">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12.5l5 5L20 6.5" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">وظیفه‌یار</span>
+            <span class="brand__meta">پروژه درس مهندسی نرم‌افزار</span>
+          </span>
+        </div>
+        <div class="masthead__side">
+          <span class="pill pill--clock">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.5V12l3 1.8" />
+            </svg>
+            <span id="clock-date"></span>
+            <span class="clock__sep" aria-hidden="true">·</span>
+            <span id="clock-time" dir="ltr"></span>
+          </span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1 class="hero__title">کارهایت را <span>روشن و مرتب</span> نگه دار</h1>
+        <p class="hero__subtitle">
+          هر وظیفه با یک شناسه یکتا ثبت می‌شود؛ ویرایش، تغییر وضعیت و حذف بلافاصله در پایگاه داده
+          ذخیره می‌ماند.
+        </p>
+      </section>
+
+      <div class="dashboard">
+        <section class="panel panel--composer" aria-labelledby="add-heading">
+          <div class="panel__head">
+            <h2 class="panel__title" id="add-heading">وظیفه تازه</h2>
+            <span class="panel__hint"><span class="dot dot--amber"></span> عنوان الزامی است</span>
+          </div>
+
+          <form id="add-form" class="composer" novalidate>
+            <div class="field">
+              <label class="field__label" for="title">
+                عنوان <span class="req" aria-hidden="true">*</span>
+              </label>
+              <div class="field__wrap">
+                <span class="field__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z" />
+                  </svg>
+                </span>
+                <input
+                  class="field__input field__input--title"
+                  type="text"
+                  id="title"
+                  name="title"
+                  maxlength="120"
+                  placeholder="مثلاً: نوشتن گزارش بازبینی اسپرینت"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+              <small class="field__error" id="title-error" data-error-for="title"></small>
+            </div>
+
+            <div class="field">
+              <div class="field__label-row">
+                <label class="field__label" for="description">توضیحات <span class="opt">اختیاری</span></label>
+                <span class="field__counter" id="desc-counter" aria-hidden="true"></span>
+              </div>
+              <textarea
+                class="field__input field__input--area"
+                id="description"
+                name="description"
+                rows="3"
+                maxlength="1000"
+                placeholder="جزئیات، ددلاین یا هر نکته‌ای که لازم داری..."
+              ></textarea>
+              <small class="field__error" id="description-error" data-error-for="description"></small>
+            </div>
+
+            <div class="composer__actions">
+              <button type="submit" class="btn btn--primary" id="submit-btn">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                افزودن وظیفه
+              </button>
+              <span class="composer__tip">
+                <kbd>Ctrl</kbd><span aria-hidden="true">+</span><kbd>Enter</kbd> برای ثبت سریع
+              </span>
+            </div>
+          </form>
+        </section>
+
+        <aside class="panel panel--progress" aria-labelledby="progress-heading">
+          <div class="panel__head">
+            <h2 class="panel__title" id="progress-heading">پیشرفت</h2>
+            <span class="panel__hint">از کل وظایف</span>
+          </div>
+
+          <div class="ring">
+            <svg class="ring__svg" viewBox="0 0 128 128" role="img" aria-label="درصد وظایف انجام‌شده">
+              <defs>
+                <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b7cff" />
+                  <stop offset="55%" stop-color="#c084fc" />
+                  <stop offset="100%" stop-color="#3fe0c5" />
+                </linearGradient>
+              </defs>
+              <circle class="ring__track" cx="64" cy="64" r="54" />
+              <circle class="ring__value" id="progress-ring" cx="64" cy="64" r="54" />
+            </svg>
+            <div class="ring__center">
+              <b id="progress-percent">۰٪</b>
+              <span>تکمیل</span>
+            </div>
+          </div>
+
+          <ul class="metrics" id="stats" aria-live="polite"></ul>
+        </aside>
+      </div>
+
+      <section class="board" aria-labelledby="list-heading">
+        <div class="board__head">
+          <div class="board__heading">
+            <h2 class="board__title" id="list-heading">فهرست وظایف</h2>
+            <span class="count-pill" id="task-count">۰</span>
+          </div>
+          <button type="button" class="btn btn--ghost" id="refresh-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 11a8 8 0 1 0-2.3 5.6M20 5v6h-6" />
+            </svg>
+            بازخوانی
+          </button>
+        </div>
+
+        <div class="empty" id="empty-state" hidden>
+          <svg class="empty__art" viewBox="0 0 132 96" fill="none" aria-hidden="true">
+            <rect x="26" y="10" width="74" height="68" rx="14" stroke="currentColor" stroke-width="2" stroke-dasharray="6 7" />
+            <path d="M42 34h26M42 48h34" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".55" />
+            <circle cx="86" cy="72" r="18" fill="#8b7cff" fill-opacity=".16" stroke="#8b7cff" stroke-width="2" />
+            <path d="M78 72l5.4 5.4L95 66" stroke="#3fe0c5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <p class="empty__title">تخته هنوز خالی است</p>
+          <p class="empty__text">اولین وظیفه‌ات را از فرم بالا اضافه کن تا اینجا ظاهر شود.</p>
+        </div>
+
+        <ul class="tasks" id="task-list"></ul>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
