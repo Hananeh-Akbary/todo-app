@@ -1,6 +1,8 @@
 export const TITLE_MAX_LENGTH = 120;
 export const DESCRIPTION_MAX_LENGTH = 1000;
 export const TASK_STATUSES = ['todo', 'done'];
+export const TASK_PRIORITIES = ['low', 'medium', 'high'];
+export const DEFAULT_PRIORITY = 'medium';
 
 export class ValidationError extends Error {
   constructor(fields) {
@@ -45,11 +47,21 @@ export function validateTaskInput(payload) {
     fields.description = `توضیحات وظیفه نمی‌تواند بیش از ${DESCRIPTION_MAX_LENGTH} کاراکتر باشد.`;
   }
 
+  // اولویت اختیاری است؛ اگر فرستاده نشود، مسیر API مقدار پیش‌فرض یا مقدار فعلی را می‌گذارد.
+  let priority;
+  if (body.priority !== undefined) {
+    if (!TASK_PRIORITIES.includes(body.priority)) {
+      fields.priority = `اولویت وظیفه باید یکی از مقادیر ${TASK_PRIORITIES.join('، ')} باشد.`;
+    } else {
+      priority = body.priority;
+    }
+  }
+
   if (Object.keys(fields).length > 0) {
     throw new ValidationError(fields);
   }
 
-  return { title, description };
+  return { title, description, priority };
 }
 
 export function validateStatus(value) {
