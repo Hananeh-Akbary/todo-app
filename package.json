@@ -1,7 +1,7 @@
 {
   "name": "todo-app",
-  "version": "1.0.0",
-  "description": "برنامه مدیریت وظایف (Todo App) - پروژه درس مهندسی نرم‌افزار، فاز اول (اسپرینت ۱ و ۲)",
+  "version": "1.1.0",
+  "description": "برنامه مدیریت وظایف (Todo App) - پروژه درس مهندسی نرم‌افزار، فازهای اول تا سوم",
   "type": "module",
   "main": "src/server.js",
   "scripts": {
@@ -12,6 +12,7 @@
     "test:phase2": "node --test tests/phase2.test.js",
     "test:phase3": "node --test tests/phase3.test.js",
     "test:regression": "node --test tests/api.test.js tests/phase2.test.js",
+    "migration:check": "node tools/check-migration-copy.mjs",
     "docs:word": "node tools/md-to-docx.mjs",
     "docs:pdf": "node tools/md-to-pdf.mjs",
     "docs:pdf:summary": "node tools/md-to-pdf.mjs docs/presentation-summary.md \"خلاصه ارائه - وظیفه‌یار.pdf\" \"خلاصه ارائه وظیفه‌یار\"",
