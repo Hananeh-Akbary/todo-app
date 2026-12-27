@@ -103,6 +103,16 @@
               <small class="field__error" id="description-error" data-error-for="description"></small>
             </div>
 
+            <div class="field">
+              <label class="field__label" for="priority">اولویت</label>
+              <select class="field__input field__input--select" id="priority" name="priority">
+                <option value="low">کم (Low)</option>
+                <option value="medium" selected>متوسط (Medium) — پیش‌فرض</option>
+                <option value="high">زیاد (High)</option>
+              </select>
+              <small class="field__error" id="priority-error" data-error-for="priority"></small>
+            </div>
+
             <div class="composer__actions">
               <button type="submit" class="btn btn--primary" id="submit-btn">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">

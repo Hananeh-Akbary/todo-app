@@ -400,6 +400,16 @@ body {
   line-height: 1.95;
 }
 
+.field__input--select {
+  cursor: pointer;
+  padding-inline-end: 14px;
+}
+
+.field__input option {
+  background: #0e1426;
+  color: var(--text);
+}
+
 .field__input[aria-invalid='true'] {
   border-color: rgba(255, 127, 144, 0.8);
   background: rgba(58, 16, 24, 0.45);
@@ -813,6 +823,34 @@ kbd {
   background: rgba(139, 124, 255, 0.16);
   border-color: rgba(139, 124, 255, 0.4);
   color: #cfc7ff;
+}
+
+.priority {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.priority--high {
+  background: rgba(255, 92, 112, 0.14);
+  border-color: rgba(255, 92, 112, 0.42);
+  color: #ffb3bd;
+}
+
+.priority--medium {
+  background: rgba(139, 124, 255, 0.16);
+  border-color: rgba(139, 124, 255, 0.4);
+  color: #cfc7ff;
+}
+
+.priority--low {
+  background: rgba(141, 151, 176, 0.14);
+  border-color: rgba(141, 151, 176, 0.32);
+  color: #c3cbdd;
 }
 
 .task__row {

@@ -1,9 +1,11 @@
+import { DEFAULT_PRIORITY } from './validation.js';
+
 export function formatTaskCode(id) {
   return `TSK-${String(id).padStart(4, '0')}`;
 }
 
 export function createTaskStore(db) {
-  const selectColumns = 'id, title, description, status, created_at, updated_at';
+  const selectColumns = 'id, title, description, status, priority, created_at, updated_at';
 
   const statements = {
     list: db.prepare(
@@ -11,11 +13,11 @@ export function createTaskStore(db) {
     ),
     getById: db.prepare(`SELECT ${selectColumns} FROM tasks WHERE id = ?`),
     insert: db.prepare(
-      `INSERT INTO tasks (title, description, status, created_at, updated_at)
-       VALUES (?, ?, 'todo', ?, ?)`,
+      `INSERT INTO tasks (title, description, status, priority, created_at, updated_at)
+       VALUES (?, ?, 'todo', ?, ?, ?)`,
     ),
     update: db.prepare(
-      `UPDATE tasks SET title = ?, description = ?, updated_at = ? WHERE id = ?`,
+      `UPDATE tasks SET title = ?, description = ?, priority = ?, updated_at = ? WHERE id = ?`,
     ),
     updateStatus: db.prepare(
       `UPDATE tasks SET status = ?, updated_at = ? WHERE id = ?`,
@@ -32,6 +34,7 @@ export function createTaskStore(db) {
           title: row.title,
           description: row.description,
           status: row.status,
+          priority: row.priority,
           createdAt: row.created_at,
           updatedAt: row.updated_at,
         }
@@ -44,13 +47,13 @@ export function createTaskStore(db) {
     get(id) {
       return toTask(statements.getById.get(id));
     },
-    create({ title, description }) {
+    create({ title, description, priority = DEFAULT_PRIORITY }) {
       const timestamp = now();
-      const result = statements.insert.run(title, description, timestamp, timestamp);
+      const result = statements.insert.run(title, description, priority, timestamp, timestamp);
       return this.get(Number(result.lastInsertRowid));
     },
-    update(id, { title, description }) {
-      statements.update.run(title, description, now(), id);
+    update(id, { title, description, priority = DEFAULT_PRIORITY }) {
+      statements.update.run(title, description, priority, now(), id);
       return this.get(id);
     },
     setStatus(id, status) {

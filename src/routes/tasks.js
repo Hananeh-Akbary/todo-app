@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import {
+  DEFAULT_PRIORITY,
   ValidationError,
   parseTaskId,
   validateStatus,
@@ -26,7 +27,7 @@ export function createTasksRouter(store) {
   router.post('/', (req, res, next) => {
     try {
       const input = validateTaskInput(req.body);
-      const task = store.create(input);
+      const task = store.create({ ...input, priority: input.priority ?? DEFAULT_PRIORITY });
       res.status(201).json({ task });
     } catch (error) {
       next(error);
@@ -45,10 +46,15 @@ export function createTasksRouter(store) {
   router.put('/:id', (req, res, next) => {
     try {
       const id = parseTaskId(req.params.id);
-      if (id === null || !store.get(id)) return notFound(res);
+      const existing = id === null ? null : store.get(id);
+      if (!existing) return notFound(res);
 
       const input = validateTaskInput(req.body);
-      const task = store.update(id, input);
+      // اگر اولویت فرستاده نشود، مقدار فعلی وظیفه حفظ می‌شود (سازگاری با کلاینت قدیمی).
+      const task = store.update(id, {
+        ...input,
+        priority: input.priority ?? existing.priority,
+      });
       res.json({ task });
     } catch (error) {
       next(error);
