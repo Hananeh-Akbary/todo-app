@@ -7,16 +7,14 @@
 
 ## ۱. معرفی اقلام پیکربندی (Configuration Items)
 
-| شناسه | قلم پیکربندی | مسیر | توضیح |
-| --- | --- | --- | --- |
-| CI-01 | کد منبع سرور | `src/` | `server.js`، `app.js`، `db.js`، `migrations.js`، `taskStore.js`، `validation.js`، `routes/tasks.js` |
-| CI-02 | کد منبع رابط کاربری | `public/` | `index.html`، `app.js`، `styles.css`، `404.html` |
-| CI-03 | کد آزمون | `tests/` | `api.test.js`، `phase2.test.js`، `phase3.test.js` |
-| CI-04 | فایل‌های پیکربندی پروژه | `package.json`، `package-lock.json`، `.gitignore` | وابستگی‌ها، نسخه، دستورها و فایل‌های نادیده‌گرفته‌شده |
-| CI-05 | ساختار پایگاه داده و مهاجرت | `src/migrations.js`، `src/db.js` | جدول `tasks`، ستون `priority`، `PRAGMA user_version` |
-| CI-06 | مستندات پروژه | `README.md`، `docs/` | مستندات اسکرام، فاز دوم و فاز سوم |
-| CI-07 | خروجی مستندات | `word/`، فایل‌های PDF در ریشه | نسخه Word و PDF مستندات |
-| CI-08 | ابزارهای مستندسازی و آزمون دستی | `tools/` | ساخت PDF و Word، ساخت زیپ تحویل، بررسی مهاجرت روی کپی پایگاه داده |
+- **CI-01 — کد منبع سرور:** مسیر `src/`؛ شامل `server.js`، `app.js`، `db.js`، `migrations.js`، `taskStore.js`، `validation.js` و `routes/tasks.js`.
+- **CI-02 — کد منبع رابط کاربری:** مسیر `public/`؛ شامل `index.html`، `app.js`، `styles.css` و `404.html`.
+- **CI-03 — کد آزمون:** مسیر `tests/`؛ شامل `api.test.js`، `phase2.test.js` و `phase3.test.js`.
+- **CI-04 — فایل‌های پیکربندی پروژه:** `package.json`، `package-lock.json` و `.gitignore`؛ شامل وابستگی‌ها، نسخه، دستورها و فایل‌های نادیده‌گرفته‌شده.
+- **CI-05 — ساختار پایگاه داده و مهاجرت:** `src/migrations.js` و `src/db.js`؛ شامل جدول `tasks`، ستون `priority` و `PRAGMA user_version`.
+- **CI-06 — مستندات پروژه:** `README.md` و `docs/`؛ شامل مستندات اسکرام، فاز دوم و فاز سوم.
+- **CI-07 — خروجی مستندات:** `word/` و فایل‌های PDF در ریشه؛ شامل نسخه Word و PDF مستندات.
+- **CI-08 — ابزارهای مستندسازی و آزمون دستی:** مسیر `tools/`؛ شامل ساخت PDF و Word، ساخت زیپ تحویل و بررسی مهاجرت روی کپی پایگاه داده.
 
 **خارج از پیکربندی (در `.gitignore`):** `node_modules/`، `data/` (فایل پایگاه داده محلی)، فایل‌های زیپ تحویل، پوشه‌های `.cloud-attachments/` و `.freebuff/`.
 
@@ -58,16 +56,14 @@
 
 ## ۷. ثبت تغییرات نسخه جدید (خلاصه)
 
-| قلم | تغییر |
-| --- | --- |
-| `src/migrations.js` | فایل جدید؛ مهاجرت نسخه ۱ به ۲ |
-| `src/db.js` | فراخوانی مهاجرت هنگام باز کردن پایگاه داده |
-| `src/validation.js` | بررسی اولویت و مقدار پیش‌فرض `medium` |
-| `src/taskStore.js` | ستون `priority` در خواندن، درج و ویرایش |
-| `src/routes/tasks.js` | پذیرش اولویت در `POST` و `PUT`، حفظ مقدار قبلی هنگام نبود اولویت |
-| `public/index.html`، `public/app.js`، `public/styles.css` | فیلد انتخاب اولویت در فرم‌ها و نشان اولویت روی کارت وظیفه |
-| `tests/phase3.test.js` | ۸ آزمون جدید (TC-28 تا TC-35) |
-| `tools/check-migration-copy.mjs` | بررسی مهاجرت روی کپی پایگاه داده واقعی |
-| `package.json` | اسکریپت `test:phase3` و نسخه `1.1.0` |
-| `README.md`، `docs/product-backlog.md`، `docs/project-guide.md` | به‌روزرسانی مستندات |
-| `docs/phase3/` | مستندات کامل فاز سوم |
+- **`src/migrations.js`:** فایل جدید؛ مهاجرت نسخه ۱ به ۲.
+- **`src/db.js`:** فراخوانی مهاجرت هنگام باز کردن پایگاه داده.
+- **`src/validation.js`:** بررسی اولویت و مقدار پیش‌فرض `medium`.
+- **`src/taskStore.js`:** ستون `priority` در خواندن، درج و ویرایش.
+- **`src/routes/tasks.js`:** پذیرش اولویت در `POST` و `PUT` و حفظ مقدار قبلی هنگام نبود اولویت.
+- **`public/index.html`، `public/app.js`، `public/styles.css`:** فیلد انتخاب اولویت در فرم‌ها و نشان اولویت روی کارت وظیفه.
+- **`tests/phase3.test.js`:** ۸ آزمون جدید (TC-28 تا TC-35).
+- **`tools/check-migration-copy.mjs`:** بررسی مهاجرت روی کپی پایگاه داده واقعی.
+- **`package.json`:** اسکریپت `test:phase3` و نسخه `1.1.0`.
+- **`README.md`، `docs/product-backlog.md`، `docs/project-guide.md`:** به‌روزرسانی مستندات.
+- **`docs/phase3/`:** مستندات کامل فاز سوم.
