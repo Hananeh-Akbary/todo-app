@@ -1,0 +1,33 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "description": "برنامه مدیریت وظایف (Todo App) - پروژه درس مهندسی نرم‌افزار، فاز اول (اسپرینت ۱ و ۲)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/",
+    "test:api": "node --test tests/api.test.js",
+    "test:phase2": "node --test tests/phase2.test.js",
+    "test:regression": "node --test tests/api.test.js tests/phase2.test.js",
+    "docs:word": "node tools/md-to-docx.mjs",
+    "docs:pdf": "node tools/md-to-pdf.mjs",
+    "docs:pdf:summary": "node tools/md-to-pdf.mjs docs/presentation-summary.md \"خلاصه ارائه - وظیفه‌یار.pdf\" \"خلاصه ارائه وظیفه‌یار\"",
+    "zip": "node tools/make-submission-zip.mjs",
+    "probe": "node tools/performance-probe.mjs"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "keywords": [
+    "todo",
+    "express",
+    "sqlite",
+    "scrum"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
